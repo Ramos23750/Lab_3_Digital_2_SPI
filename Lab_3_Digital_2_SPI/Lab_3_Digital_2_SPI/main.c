@@ -11,6 +11,10 @@
 #include <util/delay.h> 
 #include <avr/interrupt.h> 
 #include <stdlib.h>
+//Librerias locales
+#include "ADC/ADC.h"
+#include "UART/UART.h"
+#include "SPI/SPI.h"
 /************************Variables***************************/
 
 /*******************Function prototype***********************/
