@@ -7,13 +7,15 @@
  * Author : Diego Alejandro Ramos Rodas
  * Description: Include file de librería SPI
  */ 
-#define F_CPU 16000000UL
+//#define F_CPU 16000000UL
 #include <avr/io.h>
 #include <avr/interrupt.h>
 #include <util/delay.h>
 
 #ifndef SPI_H_
 #define SPI_H_
+
+
 ///////Ennumeraciones para menu de usuario//////
 //Tipos de controlador
 typedef enum
@@ -52,7 +54,7 @@ typedef enum
 }SPI_data_order;
 ///Function prototypes
 void SPI_init(SPI_type, SPI_data_order, SPI_MODE, SPI_osc_div);
-
-
+uint8_t SPI_read(void);
+void SPI_write(uint8_t data);
 
 #endif /* SPI_H_ */

@@ -10,7 +10,7 @@
 #include <util/delay.h>
 #include "UART.h"
 //Inicializar la comunicacion
-void init_UART(void){
+void init_UART(){
 
 	UCSR0A = 0;
 	UCSR0B |= (1 << RXCIE0) | (1 << RXEN0) | (1 << TXEN0);
@@ -19,14 +19,13 @@ void init_UART(void){
 	
 }
 //Funcion para envio de caracteres
-void wchar(char c){
+void wchar(char carac){
 	while (!((UCSR0A & (1 << UDRE0))));
-	UDR0 = c;
+	UDR0 = carac;
 }
-//Funcion para envio de strings
-void wstring(char *a){
-	for (uint8_t i =0; a[i] != '\0';i++)
+void wstring(char* massaje){
+	for (uint8_t i =0; massaje[i] != '\0';i++)
 	{
-		wchar(a[i]);
+		wchar(massaje[i]);
 	}
 }
